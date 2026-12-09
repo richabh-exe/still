@@ -1,0 +1,49 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "still",
+  "mainBinaryName": "still",
+  "version": "0.1.0",
+  "identifier": "app.still.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev:desktop",
+    "devUrl": "http://localhost:5178",
+    "beforeBuildCommand": "npm run build:desktop",
+    "frontendDist": "../dist-desktop"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "still.",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 380,
+        "minHeight": 520,
+        "center": true,
+        "visible": false,
+        "theme": "Dark",
+        "backgroundColor": "#0d0c0f",
+        "dragDropEnabled": false,
+        "zoomHotkeysEnabled": false,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,HardwareMediaKeyHandling --autoplay-policy=no-user-gesture-required"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "still",
+    "category": "Music",
+    "shortDescription": "Every song gets its own frame.",
+    "longDescription": "still plays your Spotify music inside a per-song stage: a scene, palette and lyrics made for each track.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "installMode": "currentUser" }
+    }
+  }
+}

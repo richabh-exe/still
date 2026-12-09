@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The still. emblem (public/brand/still-logo-v1.png), redrawn as vector: a widescreen frame holding a pause. -->
+  <rect width="64" height="64" rx="14" fill="#0d0c0f"/>
+  <path fill="#f3efe6" fill-rule="evenodd" d="M10 18.45h44v27.1H10z M14.5 22.35v19.4h35v-19.4z"/>
+  <rect x="25.4" y="26" width="4.85" height="12.1" fill="#f3efe6"/>
+  <rect x="33.77" y="26" width="4.8" height="12.1" fill="#f3efe6"/>
+</svg>

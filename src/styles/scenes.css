@@ -1,0 +1,509 @@
+/* ───────────────────────── Scene typography (layer 3) ───────────────────────── */
+
+[data-scene='still'] {
+  --font-title: var(--font-display);
+  --font-lyric: var(--font-sans);
+  --font-time: var(--font-mono);
+}
+[data-scene='bloom'] {
+  --font-title: var(--font-sans);
+  --title-weight: 500;
+  --title-track: -0.025em;
+  --font-lyric: var(--font-sans);
+  --lyric-weight: 500;
+  --font-time: var(--font-sans);
+}
+[data-scene='grain'] {
+  --font-title: var(--font-grain);
+  --title-style: italic;
+  --title-weight: 500;
+  --title-track: -0.005em;
+  --font-lyric: var(--font-grain);
+  --lyric-weight: 500;
+  --font-time: var(--font-grain);
+  --time-style: italic;
+}
+[data-scene='pulse'] {
+  --font-title: var(--font-pulse);
+  --title-weight: 800;
+  --title-stretch: 125%;
+  --title-case: uppercase;
+  --title-track: -0.01em;
+  --font-lyric: var(--font-pulse);
+  --lyric-weight: 700;
+  --font-time: var(--font-pulse);
+}
+/* Velvet (id "neon"): a condensed, light, wide-tracked title; quiet sans lyrics. */
+[data-scene='neon'] {
+  --font-title: var(--font-pulse);
+  --title-weight: 340;
+  --title-stretch: 82%;
+  --title-case: uppercase;
+  --title-track: 0.09em;
+  --font-lyric: var(--font-sans);
+  --lyric-weight: 500;
+  --font-time: var(--font-sans);
+}
+[data-scene='paper'] {
+  --font-title: var(--font-display);
+  --title-track: -0.02em;
+  --font-lyric: var(--font-display);
+  --lyric-weight: 400;
+  --font-time: var(--font-display);
+  --time-style: italic;
+}
+[data-scene='vinyl'] {
+  --font-title: var(--font-display);
+  --title-style: italic;
+  --font-lyric: var(--font-typewriter);
+  --lyric-weight: 400;
+  --font-time: var(--font-typewriter);
+}
+/* Dusk (id "tide"): a serif title, airy lyrics. */
+[data-scene='tide'] {
+  --font-title: var(--font-display);
+  --title-track: -0.01em;
+  --font-lyric: var(--font-sans);
+  --lyric-weight: 420;
+  --font-time: var(--font-sans);
+}
+[data-scene='studio'] {
+  --font-title: var(--font-sans);
+  --title-weight: 600;
+  --title-track: -0.02em;
+  --font-time: var(--font-sans);
+}
+.still[data-scene='pulse'] .meta-title { --title-size: 24px; line-height: 0.98; }
+.still[data-layout='cinema'][data-scene='pulse'] .meta-title { --title-size: clamp(26px, 2.8cqw, 38px); }
+.still[data-scene='neon'] .meta-title { --title-size: 23px; line-height: 1.1; }
+.still[data-layout='cinema'][data-scene='neon'] .meta-title { --title-size: clamp(24px, 2.6cqw, 34px); }
+.still[data-scene='paper'] .ly-line[data-state='active'] { font-style: italic; }
+.still[data-scene='pulse'] .ly-line { text-transform: uppercase; font-stretch: 112%; letter-spacing: 0.01em; }
+.still[data-scene='neon'] .ly-line[data-state='active'] { text-shadow: 0 0 22px rgb(var(--accent-rgb) / 0.35); }
+.still[data-scene='tide'] .ly-line { letter-spacing: 0.005em; }
+.still[data-scene='grain'] .ly-line { font-style: italic; }
+
+/* Pulse plays loud: controls take the high-contrast ink */
+.still[data-scene='pulse'] .ctl--play { box-shadow: 0.35rem 0.35rem 0 rgb(0 0 0 / 0.25); }
+
+/* ───────────────────────── Shared art ───────────────────────── */
+
+.art {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+  will-change: transform;
+}
+.art > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* ───────────────────────── Still ───────────────────────── */
+
+.t-still {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  background: #000;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.03), 0 4cqmin 14cqmin -2cqmin rgb(0 0 0 / 0.7);
+}
+.still-image { width: 100%; aspect-ratio: 16 / 9; }
+.still-bar { position: relative; }
+.still-bar--bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 3.4cqmin 3.8cqmin 0;
+  font: 500 max(9px, 3.1cqmin) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: #8d8a95;
+  font-variant-numeric: tabular-nums;
+}
+.still-bar--bottom .tc { color: rgb(243 239 230 / 0.82); }
+.still-bar--top::after {
+  /* Sprocket-like registration marks: the frame's edge. */
+  content: '';
+  position: absolute;
+  left: 3.8cqmin;
+  right: 3.8cqmin;
+  bottom: 3cqmin;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgb(243 239 230 / 0.16) 0 1.6cqmin, transparent 1.6cqmin 4.8cqmin);
+}
+
+/* ───────────────────────── Bloom ───────────────────────── */
+
+.t-bloom { position: absolute; inset: 0; display: grid; place-items: center; }
+.bloom-float { width: 82%; aspect-ratio: 1; will-change: transform; }
+.bloom-art {
+  width: 100%;
+  height: 100%;
+  box-shadow:
+    0 7cqmin 16cqmin -5cqmin rgb(var(--glow-rgb) / 0.62),
+    0 2.2cqmin 5cqmin -1cqmin rgb(0 0 0 / 0.16);
+}
+
+/* ───────────────────────── Grain ───────────────────────── */
+
+.t-grain { position: absolute; inset: 0; display: grid; place-items: center; }
+.grain-print {
+  position: relative;
+  width: 86%;
+  padding: 3.6cqmin;
+  background: #e8e3d8;
+  box-shadow: 0 2.4cqmin 7cqmin rgb(0 0 0 / 0.55), 0 0 0 1px rgb(0 0 0 / 0.2);
+  will-change: transform;
+}
+.grain-image { width: 100%; aspect-ratio: 1; background: #222; }
+.grain-image img { filter: grayscale(1) contrast(1.14) brightness(0.95) sepia(0.06); }
+.grain-mark {
+  position: absolute;
+  right: 4cqmin;
+  bottom: 0.25cqmin;
+  font: italic 500 max(9px, 3.3cqmin) / 1 var(--font-grain);
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+/* ───────────────────────── Pulse ───────────────────────── */
+
+.t-pulse { position: absolute; inset: 0; display: grid; place-items: center; }
+.pulse-kick { position: relative; width: 80%; aspect-ratio: 1; will-change: transform; }
+.pulse-offset { position: absolute; inset: 0; transform: translate(2.8cqmin, 2.8cqmin); background: var(--ink); }
+.pulse-art { position: absolute !important; inset: 0; outline: 0.9cqmin solid var(--ink); outline-offset: -0.45cqmin; }
+
+/* ───────────────────────── Velvet (id "neon") ───────────────────────── */
+
+.t-velvet { position: absolute; inset: 0; }
+.velvet-art {
+  position: absolute !important;
+  left: 13%;
+  top: 3%;
+  width: 74%;
+  aspect-ratio: 1;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.05),
+    0 2.4cqmin 7cqmin -2cqmin rgb(0 0 0 / 0.85),
+    0 0 16cqmin rgb(var(--glow-rgb) / 0.16);
+}
+/* Glass edge: a hairline of light along the top. */
+.velvet-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  pointer-events: none;
+}
+/* Every so often a slow band of light passes over the cover. */
+.velvet-sheen {
+  position: absolute;
+  inset: -30% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.09) 49%, rgb(255 255 255 / 0.025) 54%, transparent 60%);
+  transform: translateX(-60%);
+  animation: velvet-sheen 12s var(--ease-dissolve) 2s infinite;
+  pointer-events: none;
+}
+@keyframes velvet-sheen {
+  0%, 62% { transform: translateX(-60%); }
+  92%, 100% { transform: translateX(60%); }
+}
+.velvet-reflection {
+  position: absolute;
+  left: 13%;
+  top: 77%;
+  width: 74%;
+  aspect-ratio: 1;
+  transform: scaleY(-1);
+  opacity: 0.34;
+  filter: blur(1.6px) saturate(1.2);
+  -webkit-mask: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.45) 14%, transparent 34%);
+  mask: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.45) 14%, transparent 34%);
+  pointer-events: none;
+}
+.velvet-reflection img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 1.2cqmin; }
+.still[data-playing='false'] .velvet-sheen,
+.still[data-motion='reduced'] .velvet-sheen,
+.still[data-motion='off'] .velvet-sheen { animation-play-state: paused; }
+
+/* ───────────────────────── Paper ───────────────────────── */
+
+.t-paper { position: absolute; inset: 0; color: var(--ink); }
+.paper-folio {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqmin;
+  padding-top: 1.8cqmin;
+  border-top: 0.45cqmin solid var(--ink);
+  font: italic 400 max(10px, 3.7cqmin) / 1 var(--font-display);
+  color: var(--ink-2);
+}
+.paper-head { position: absolute; top: 11%; left: 0; right: 0; bottom: 31%; overflow: hidden; }
+.paper-headline {
+  margin: 0;
+  font: 400 15cqmin / 0.9 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.paper-headline.is-short { font-size: 21cqmin; }
+.paper-headline.is-mid { font-size: 17cqmin; }
+.paper-headline.is-long { font-size: 13.4cqmin; line-height: 0.94; }
+.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.12em 0; margin-bottom: -0.12em; }
+.word { display: inline-block; will-change: transform; }
+.word.em { font-style: italic; color: var(--accent); }
+.paper-plate {
+  position: absolute !important;
+  right: 0;
+  bottom: 0;
+  width: 31%;
+  aspect-ratio: 1;
+  box-shadow: 0 0.6cqmin 1.4cqmin rgb(0 0 0 / 0.12);
+}
+.t-paper::after {
+  /* Column rule beside the plate */
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60%;
+  height: 0.35cqmin;
+  background: var(--ink);
+  opacity: 0.85;
+}
+
+/* ───────────────────────── Vinyl ───────────────────────── */
+
+.t-vinyl { position: absolute; inset: 0; display: grid; place-items: center; }
+.vinyl-deck { position: relative; width: 96%; aspect-ratio: 1; }
+.vinyl-disc {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 34.5%, rgb(255 255 255 / 0.05) 35% 35.4%, transparent 35.8% 96.5%, rgb(255 255 255 / 0.06) 97% 98%, transparent 98.5%),
+    repeating-radial-gradient(circle, #0c0c0e 0 0.42%, #141417 0.55% 0.9%),
+    #0d0d0f;
+  box-shadow: 0 3cqmin 9cqmin rgb(0 0 0 / 0.65), 0 0 0 0.35cqmin #18181b;
+  will-change: transform;
+}
+.vinyl-sheen {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 32deg, transparent 0 8%, rgb(255 236 210 / 0.13) 13%, transparent 19% 50%, rgb(255 236 210 / 0.09) 58%, transparent 64%);
+  -webkit-mask: radial-gradient(circle, transparent 0 34.5%, #000 35.5%);
+  mask: radial-gradient(circle, transparent 0 34.5%, #000 35.5%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.vinyl-label {
+  position: absolute !important;
+  left: 33%;
+  top: 33%;
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: #222;
+}
+.vinyl-label > img { opacity: 0; }
+.vinyl-label-spin { position: absolute; inset: 0; border-radius: 50%; background: center / cover no-repeat; will-change: transform; }
+.vinyl-label-spin::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 0.5cqmin rgb(0 0 0 / 0.25), inset 0 0 3cqmin rgb(0 0 0 / 0.35); }
+.vinyl-spindle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.2cqmin;
+  height: 2.2cqmin;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4f4f4, #8a8a8e 55%, #3c3c40);
+}
+.vinyl-arm { position: absolute; inset: 0; transform-origin: 92% 9%; will-change: transform; pointer-events: none; }
+.vinyl-arm svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(calc(0.7cqmin + var(--lift, 0) * 1.8cqmin) calc(1cqmin + var(--lift, 0) * 2.2cqmin) calc(0.6cqmin + var(--lift, 0) * 1.4cqmin) rgb(0 0 0 / 0.55));
+}
+.arm-base { fill: #232226; stroke: #3d3c42; stroke-width: 0.5; }
+.arm-pivot { fill: #b9b8c0; }
+.arm-rod { fill: none; stroke: #d6d5dc; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.arm-head { fill: #2a292d; stroke: #9a99a0; stroke-width: 0.35; }
+
+/* ───────────────────────── Dusk (id "tide") ───────────────────────── */
+
+.t-dusk { position: absolute; inset: 0; }
+.dusk-art {
+  position: absolute !important;
+  left: 12%;
+  top: 6%;
+  width: 76%;
+  aspect-ratio: 1;
+  box-shadow:
+    0 3cqmin 9cqmin -3cqmin rgb(0 0 0 / 0.6),
+    0 0 20cqmin rgb(var(--glow-rgb) / 0.22);
+}
+
+/* ───────────────────────── Studio ───────────────────────── */
+
+.t-studio { position: absolute; inset: 0; display: grid; place-items: center; }
+.studio-art { width: 74%; aspect-ratio: 1; box-shadow: 0 4cqmin 12cqmin -3cqmin rgb(0 0 0 / 0.7), 0 0 10cqmin rgb(var(--glow-rgb) / 0.18); }
+
+/* ───────────────────────── Scene captions (phone) ───────────────────────── */
+
+.caption {
+  width: 100%;
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--ink);
+}
+.caption-line { display: block; text-wrap: balance; }
+.caption--still .caption-line {
+  font: 500 calc(17px * var(--lyric-scale)) / 1.35 var(--font-sans);
+  color: #f6f2e9;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.95), 0 0 10px rgb(0 0 0 / 0.5);
+  letter-spacing: 0.005em;
+}
+.caption--grain .caption-line { font: italic 500 calc(23px * var(--lyric-scale)) / 1.25 var(--font-grain); }
+.caption--pulse .caption-line {
+  font-family: var(--font-pulse);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: calc(21px * var(--lyric-scale));
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  transform-origin: center;
+}
+.caption--neon .caption-line {
+  font: 500 calc(19px * var(--lyric-scale)) / 1.32 var(--font-sans);
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  text-shadow: 0 0 24px rgb(var(--accent-rgb) / 0.4);
+}
+.caption--tide .caption-line {
+  font: 420 calc(18.5px * var(--lyric-scale)) / 1.38 var(--font-sans);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.caption--paper .dek { font: italic 400 calc(20px * var(--lyric-scale)) / 1.25 var(--font-display); color: var(--ink-2); }
+.caption--vinyl .caption-line { font: 400 calc(16.5px * var(--lyric-scale)) / 1.4 var(--font-typewriter); }
+.caret { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: currentColor; opacity: 0.7; animation: caret 1.05s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.caption--interlude { min-height: 56px; }
+
+
+.layout--phone .lyric-zone { position: static; }
+
+/* ───────────────────────── Thumbnails ───────────────────────── */
+
+.scene-thumb-slot .paper-headline.is-short,
+.scene-thumb-slot .paper-headline { font-size: 13cqmin; }
+.scene-thumb-slot .velvet-sheen { animation: none; }
+
+/* ───────────────────────── Cipher (desi hip-hop) ───────────────────────── */
+
+[data-scene='cipher'] {
+  --font-title: var(--font-cipher);
+  --title-weight: 600;
+  --title-case: uppercase;
+  --title-track: 0.015em;
+  --font-lyric: var(--font-cipher);
+  --lyric-weight: 500;
+  --font-time: var(--font-cipher);
+}
+.still[data-scene='cipher'] .meta-title { --title-size: 34px; line-height: 0.92; }
+.still[data-layout='cinema'][data-scene='cipher'] .meta-title { --title-size: clamp(36px, 4cqw, 56px); }
+.still[data-scene='cipher'] .ly-line { font-size: calc(var(--pane-size, 22px) * 1.12 * var(--lyric-scale)); letter-spacing: 0.01em; line-height: 1.05; }
+.still[data-scene='cipher'] .ly-line[data-state='active'] { color: color-mix(in srgb, var(--accent) 35%, var(--ink)); }
+.still[data-scene='cipher'] .scrub-times { font-size: 15px; letter-spacing: 0.04em; }
+
+.t-cipher { position: absolute; inset: 0; display: grid; place-items: center; }
+.cipher-poster { position: relative; width: 84%; aspect-ratio: 1; will-change: transform; }
+.cipher-paper {
+  position: absolute;
+  inset: 0;
+  padding: 3cqmin;
+  background: #e9e1cf;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.cipher-poster::before {
+  content: '';
+  position: absolute;
+  inset: 2% 1% -1% 2%;
+  background: rgb(0 0 0 / 0.45);
+  filter: blur(2cqmin);
+}
+.cipher-art { width: 100%; height: 100%; }
+.cipher-wrinkle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(104deg, transparent 0 38%, rgb(255 255 255 / 0.1) 40%, transparent 43%),
+    linear-gradient(77deg, transparent 0 62%, rgb(0 0 0 / 0.12) 64%, transparent 67%),
+    radial-gradient(120% 90% at 30% 20%, rgb(255 255 255 / 0.08), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+.cipher-tape {
+  position: absolute;
+  width: 22%;
+  height: 7%;
+  background: rgb(232 222 190 / 0.72);
+  box-shadow: 0 0.3cqmin 0.8cqmin rgb(0 0 0 / 0.2);
+}
+.cipher-tape--a { top: -2.5%; left: -5%; rotate: -32deg; }
+.cipher-tape--b { bottom: -2%; right: -5%; rotate: -28deg; }
+
+.caption--cipher { min-height: 64px; }
+.stamp-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.28em; font-family: var(--font-cipher); font-weight: 600; text-transform: uppercase; font-size: calc(30px * var(--lyric-scale)); line-height: 0.95; letter-spacing: 0.01em; }
+.stamp-word {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(1.45) rotate(var(--r, 0deg));
+  transition: opacity 90ms linear, transform 180ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.stamp-word.is-in { opacity: 1; transform: scale(1) rotate(calc(var(--r, 0deg) * 0.35)); }
+.stamp-word:last-child.is-in { color: color-mix(in srgb, var(--accent) 45%, var(--ink)); }
+.still[data-motion='reduced'] .stamp-word,
+.still[data-motion='off'] .stamp-word { opacity: 1; transform: none; transition: none; }
+
+/* ───────────────────────── Monsoon (heartbreak) ───────────────────────── */
+
+[data-scene='monsoon'] {
+  --font-title: var(--font-monsoon);
+  --title-track: 0;
+  --font-lyric: var(--font-monsoon);
+  --lyric-weight: 400;
+  --font-time: var(--font-sans);
+}
+.still[data-scene='monsoon'] .meta-title { --title-size: 30px; line-height: 1.1; }
+.still[data-scene='monsoon'] .ly-line { line-height: 1.45; }
+.still[data-scene='monsoon'] .ly-line[data-state='past'] { opacity: 0.4; filter: blur(0.6px); }
+
+.t-monsoon { position: absolute; inset: 0; display: grid; place-items: center; }
+.monsoon-mullion { position: absolute; background: rgb(4 5 10 / 0.55); box-shadow: 0 0 2cqmin rgb(0 0 0 / 0.45); }
+.monsoon-mullion--v { left: 50%; top: -6%; bottom: -6%; width: 1.6cqmin; translate: -50% 0; }
+.monsoon-mullion--h { top: 50%; left: -6%; right: -6%; height: 1.6cqmin; translate: 0 -50%; }
+.monsoon-art {
+  width: 70%;
+  aspect-ratio: 1;
+  box-shadow: 0 3cqmin 9cqmin -2cqmin rgb(0 0 0 / 0.75), 0 0 12cqmin rgb(var(--glow-rgb) / 0.22);
+}
+.caption--monsoon { min-height: 64px; }
+.caption--monsoon .caption-line { font: 400 calc(22px * var(--lyric-scale)) / 1.5 var(--font-monsoon); color: var(--ink); }

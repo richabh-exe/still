@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/styles/app.css"
+        ],
+        "createdAt": "2026-11-12T23:19:32.108Z",
+        "reason": "PRD p.21 (still-PRD.pdf): Lyrics view active line has a left-to-right progress fill; .ly-fill is a hard-stop fill encoding playback position, not decoration"
+      }
+    ]
+  }
+}

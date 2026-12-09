@@ -1,0 +1,127 @@
+/* still — design tokens. See docs/creative/direction.md */
+
+/* Frame colours are registered so they dissolve with the frame (600 ms). */
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #f3efe6; }
+@property --ink-2 { syntax: '<color>'; inherits: true; initial-value: #bdb9c4; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #ff4d2e; }
+@property --scene-bg { syntax: '<color>'; inherits: true; initial-value: #0d0c0f; }
+@property --glow2 { syntax: '<color>'; inherits: true; initial-value: #f3efe6; }
+
+:root {
+  /* Booth */
+  --gate: #0d0c0f;
+  --film: #f3efe6;
+  --ash: #8d8a95;
+  --rec: #ff4d2e;
+  --smoke: #1a191d;
+  --smoke-2: #232227;
+  --hair: rgb(243 239 230 / 0.1);
+
+  /* Type */
+  --font-display: 'Instrument Serif', 'Tiro Devanagari Hindi', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Devanagari Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-pulse: 'Archivo Variable', 'Noto Sans Devanagari Variable', 'Arial Black', ui-sans-serif, sans-serif;
+  --font-typewriter: 'Courier Prime', 'Noto Sans Devanagari Variable', 'Courier New', ui-monospace, monospace;
+  --font-grain: 'Cormorant Garamond', 'Tiro Devanagari Hindi', 'Instrument Serif', Georgia, serif;
+  --font-cipher: 'Teko Variable', 'Noto Sans Devanagari Variable', ui-sans-serif, sans-serif;
+  --font-monsoon: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari Variable', Georgia, serif;
+
+  /* Motion */
+  --dur-tap: 120ms;
+  --dur-ui: 220ms;
+  --dur-layout: 250ms;
+  --dur-hold: 400ms;
+  --dur-frame: 600ms;
+  --dur-morph: 1200ms;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-dissolve: cubic-bezier(0.45, 0, 0.25, 1);
+  --ease-lift: cubic-bezier(0.5, 0, 0.75, 0);
+
+  /* Frame defaults (overwritten per frame) */
+  --ink-rgb: 243 239 230;
+  --bg-rgb: 13 12 15;
+  --accent-rgb: 255 77 46;
+  --glow-rgb: 255 77 46;
+  --lyric-scale: 1;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--gate);
+  color: var(--film);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, p, ol, ul, dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sr-only:focus-visible {
+  position: fixed !important;
+  width: auto;
+  height: auto;
+  clip: auto;
+  margin: 0;
+  top: 12px;
+  left: 12px;
+  z-index: 99;
+  padding: 8px 14px;
+  background: var(--smoke);
+  color: var(--film);
+  border-radius: 999px;
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The still window: events, window dragging for the mini player, and still's own desktop commands.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "allow-open-spotify-login",
+    "allow-now-playing",
+    "allow-set-mini",
+    "allow-set-fullscreen",
+    "allow-set-close-to-tray"
+  ]
+}
